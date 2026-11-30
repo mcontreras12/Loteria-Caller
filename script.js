@@ -231,6 +231,8 @@ const calledCardName = document.querySelector("#called-card-name");
 const nextCardButton = document.querySelector("#next-card");
 const newGameButton = document.querySelector("#new-game");
 
+const playAudioButton = document.querySelector("#play-audio");
+
 const cardsCalledDisplay = document.querySelector("#cards-called");
 const gamePlayerCount = document.querySelector("#game-player-count");
 
@@ -338,6 +340,10 @@ let gameTimer = null;
 let elapsedSeconds = 0;
 let gameStartTime = null;
 
+/* variables for caller */
+let audioEnabled = true;
+let callingLanguage = "es-MX";
+
 /* function to create the deck */
 function createDeck() {
     deck = [];
@@ -407,6 +413,35 @@ function displayPreviousCard() {
         previousCardName.textContent = name;
     }
 }
+
+/* function that announces the current card called */
+function speakCard() {
+
+    if (currentCard === null) {
+        return;
+    }
+
+    if (!("speechSynthesis" in window)) {
+        return;
+    }
+
+    const cardName = getCardName(currentCard);
+
+    window.speechSynthesis.cancel();
+
+    const announcement = new SpeechSynthesisUtterance(cardName);
+
+    announcement.lang = callingLanguage;
+
+    announcement.rate = 0.9;
+
+    announcement.pitch = 1;
+
+    announcement.volume = 1;
+
+    window.speechSynthesis.speak(announcement);
+}
+
 /* function to call the next card */
 function callNextCard() {
 
@@ -426,6 +461,10 @@ function callNextCard() {
 
     if (cardsCalledDisplay) {
         cardsCalledDisplay.textContent = calledCards.length;
+    }
+
+    if (audioEnabled) {
+        speakCard();
     }
 }
 
@@ -536,6 +575,10 @@ function resetGame() {
 
     stopGameTimer();
 
+    if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+    }
+
     elapsedSeconds = 0;
 
     gameStartTime = null;
@@ -585,6 +628,15 @@ function resetGame() {
 
         cardsCalledDisplay.textContent = "0";
     }
+}
+
+/* event listener for playing the card called audio */
+if (playAudioButton) {
+    
+    playAudioButton.addEventListener("click", function() {
+
+        speakCard();
+    });
 }
 
 /* next card button */
