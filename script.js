@@ -234,6 +234,8 @@ const newGameButton = document.querySelector("#new-game");
 const cardsCalledDisplay = document.querySelector("#cards-called");
 const gamePlayerCount = document.querySelector("#game-player-count");
 
+const gameTimerDisplay = document.querySelector("#game-timer");
+
 /* constants for automatic calling and speed controls */
 const autoCallOptions = document.querySelectorAll(
     'input[name="auto-call"]'
@@ -330,6 +332,11 @@ let previousCard = null;
 let autoCallTimer = null;
 let autoCallEnabled = false;
 let callingSpeed = 5000;
+
+/* variables for timer */
+let gameTimer = null;
+let elapsedSeconds = 0;
+let gameStartTime = null;
 
 /* function to create the deck */
 function createDeck() {
@@ -458,6 +465,56 @@ function stopAutoCall() {
         autoCallTimer = null;
 }
 
+/* function that displays elapsed game time with timer */
+function updateGameTimer () {
+    if (!gameTimerDisplay) {
+        return;
+    }
+
+    const minutes = Math.floor(elapsedSeconds / 60);
+
+    const seconds = elapsedSeconds % 60;
+
+    gameTimerDisplay.textContent = String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
+}
+
+/* function to tart the timer */
+
+function startGameTimer() {
+
+    if (gameTimer !== null) {
+        return;
+    }
+
+    gameStartTime = Date.now();
+
+    gameTimer = setInterval(function() {
+
+        elapsedSeconds = Math.floor(
+            (Date.now() - gameStartTime) / 1000
+        );
+
+        updateGameTimer();
+    }, 1000);
+}
+
+/* fucntion to stop timer */
+function stopGameTimer() {
+    
+    if (gameTimer !== null) {
+
+        elapsedSeconds = Math.floor(
+            (Date.now() - gameStartTime) / 1000
+        );
+
+        clearInterval(gameTimer);
+
+        gameTimer = null;
+
+        updateGameTimer();
+    }
+}
+
 /* function to start new game */
 function startGame() {
 
@@ -468,12 +525,22 @@ function startGame() {
     shuffleDeck();
 
     callNextCard();
+
+    startGameTimer();
 }
 
 /* function to reset the game */
 function resetGame() {
 
     stopAutoCall();
+
+    stopGameTimer();
+
+    elapsedSeconds = 0;
+
+    gameStartTime = null;
+
+    updateGameTimer();
 
     deck = [];
     calledCards = [];
