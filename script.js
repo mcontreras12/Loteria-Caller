@@ -233,6 +233,21 @@ const newGameButton = document.querySelector("#new-game");
 
 const playAudioButton = document.querySelector("#play-audio");
 
+const declareWinnerButton = document.querySelector("#declare-winner");
+const winnerSelection = document.querySelector("#winner-selection");
+const winnerPlayer = document.querySelector("#winner-player");
+const confirmWinnerButton = document.querySelector("#confirm-winner");
+const cancelWinnerButton = document.querySelector("#cancel-winner");
+
+const activeGame = document.querySelector("#active-game");
+const gameResults = document.querySelector("#game-results");
+const winnerMessage = document.querySelector("#winner-message");
+const winnerAmount = document.querySelector("#winner-amount");
+const resultsTableBody = document.querySelector("#results-table-body");
+const resultsCardsPlayed = document.querySelector("#results-cards-played");
+const winningCard = document.querySelector("#winning-card");
+const resultsTime = document.querySelector("#results-time");
+
 const cardsCalledDisplay = document.querySelector("#cards-called");
 const gamePlayerCount = document.querySelector("#game-player-count");
 
@@ -344,6 +359,10 @@ let gameStartTime = null;
 let audioEnabled = true;
 let callingLanguage = "es-MX";
 
+/* variable to winner selections */
+let roundFinished = false;
+let selectingWinner= false;
+
 /* function to create the deck */
 function createDeck() {
     deck = [];
@@ -445,6 +464,10 @@ function speakCard() {
 /* function to call the next card */
 function callNextCard() {
 
+    if (roundFInished || selectingWinner) {
+        return;
+    }
+
     if (deck.length === 0) {
         alert("All cards have been called");
         return;
@@ -471,10 +494,21 @@ function callNextCard() {
 /* function to start the automatic calling of the cards */
 function startAutoCall () {
 
+    if (roundFinished || selectingWinner) {
+        return;
+    }
+
     stopAutoCall();
 
     if (calledCards.length === 0) {
+
         startGame();
+
+        autoCallEnabled = true;
+
+        autoCallOptions.forEach(function(option) {
+            option.checked = option.value === "on";
+        });
     }
 
     if (deck.length === 0) {
@@ -575,6 +609,24 @@ function resetGame() {
 
     stopGameTimer();
 
+    roundFinished = false;
+
+    selectingWinner = false;
+
+    autoCallEnabled = false;
+
+    autoCallOptions.forEach(function(option) {
+        option.checked = option.value === "off";
+    });
+
+    if (winnerSelection) {
+        winnerSelection.hidden = true;
+    }
+
+    if (winnerPlayer) {
+        winnerPlayer.value = "";
+    }
+
     if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
     }
@@ -628,6 +680,150 @@ function resetGame() {
 
         cardsCalledDisplay.textContent = "0";
     }
+}
+
+/* function to display winner selection */
+function displayWinnerSelection() {
+
+    if (roundFinished || selectingWinner) {
+        return;
+    }
+
+    if (players.length === 0) {
+        alert("Add players before declaring a winner.")
+        return;
+    }
+
+    stopAutoCall();
+
+    selectingWinner = true;
+
+    winnerPlayer.innerHTML = '<option value="">Choose Player</option>';
+
+    players.forEach(function(player) {
+        const option = document.createElement("option");
+
+        option.value = player.id;
+
+        option.textContent = player.name;
+
+        winnerPlayer.appendChild(option);
+    });
+
+    winnerSelection.hidden = false;
+}
+
+/* function to cancel the winner selection */
+function cancelWinnerSelection() {
+
+    winnerSelection.hidden = true;
+
+    winnerPlayer.value = "";
+
+    selectingWinner = false;
+
+    if (autoCallEnabled) {
+        startAutoCall();
+    }
+}
+
+/* function that confirms the round winner */
+function confirmWinner() {
+
+    if (roundFinished || !selectingWinner) {
+        return;
+    }
+
+    const selectedPlayerId = winnerPlayer.value;
+
+    if (selectedPlayerId === "") {
+        alert("Select a winner.");
+        return;
+    }
+
+    const winner = players.find(function(player) {
+
+        return player.id === selectedPlayerId;
+    });
+
+    if (!winner) {
+        return;
+    }
+
+    roundFinished = true;
+
+    selectingWinner = false;
+
+    stopAutoCall();
+
+    stopGameTimer();
+
+    const totalPot = players.length * contributionAmount;
+
+    winner.winnings += totalPot;
+
+    savePlayers();
+
+    winnerSelection.hidden = true;
+
+    displayGameResults(winner, totalPot);
+}
+
+/* function that displays the game results */
+function displayGameResults(winner, totalPot) {
+
+    winnerMessage.textContent = winnner.name + "Wins!";
+
+    winnerAmount.textContent = totalPot.toFixed(2);
+
+    resultsCardsPlayed.textContent = calledCards.length;
+
+    winningCard.textContent = getCardName(currentCard);
+
+    resultsTime.textContent = gameTimerDisplay.textContent;
+
+    resultsTableBody.innerHTML = "";
+
+    players.forEach(function(player) {
+
+        const row = document.createElement("tr");
+
+        const nameCell = document.createElement("td");
+
+        nameCell.textContent = player.name;
+
+        const winningsCell = document.createElement("td");
+
+        winningsCell.textContent = "$" + player.winnigs.toFixed(2);
+
+        row.appendChild(nameCell);
+
+        row.appendChild(winningsCell);
+
+        resultsTableBody.appendChild(row);
+    });
+
+    activeGame.hidden = true;
+
+    gameResults.hidden = false;
+}
+
+/* event listener to confirm a winner */
+if (confirmWinnerButton) {
+
+    confirmedWinnerButton.addEventListener("click", function() {
+
+        confirmWinner();
+    });
+}
+
+/* event listener for canceling a winner */
+if (cancelWinnerButton) {
+    
+    cancelWinnerButton.addEventListener("click", function() {
+
+        cancelWinnerSelection();
+    });
 }
 
 /* event listener for playing the card called audio */
