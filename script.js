@@ -243,6 +243,7 @@ const deckStyle = document.querySelector("#deck-style");
 const quickSettingsForm = document.querySelector("#quick-settings-form");
 const homeLanguage = document.querySelector("#home-language");
 const homeDeck = document.querySelector("#home-deck");
+const chooseDeckButton = document.querySelector("#choose-deck");
 
 /* function that will save settings */
 function saveSettings() {
@@ -338,6 +339,15 @@ if (quickSettingsForm) {
     })
 }
 
+/* event listener that chooses a deck */
+if (chooseDeckButton) {
+    
+    chooseDeckButton.addEventListener("click", function() {
+
+        window.location.href = "settings.html#deck-settings";
+    });
+}
+
 /* Website Translation */
 
 /* dictionary for the website to translate */
@@ -369,7 +379,7 @@ const translations = {
         displayLanguage: "Display Language",
         deckStyle: "Deck Style",
         classic: "Classic",
-        cardNumbers: "Display Card Numbers",
+        cardNumbers: "Show Numbers Next to Card Names",
         saveSettings: "Save Settings",
         settingsSaved: "Settings saved!",
 
@@ -472,7 +482,7 @@ const translations = {
         displayLanguage: "Idioma de Visualización",
         deckStyle: "Estilo de la Baraja",
         classic: "Clásico",
-        cardNumbers: "Mostrar Números de las Cartas",
+        cardNumbers: "Mostrar Números Junto a los Nombres de las Cartas",
         saveSettings: "Guardar Configuración",
         settingsSaved: "¡Configuración guardada!",
 
@@ -726,6 +736,21 @@ function getCardName(cardNumber) {
     }).join(" ");
 }
 
+/* function that displays card names with optional numbers next to them */
+function getCardDisplayName(cardNumber) {
+
+    const name = getCardName(cardNumber);
+
+    if (settings.cardNumbers === "on") {
+
+        const number = String(cardNumber).padStart(2, "0");
+
+        return number + " - " + name;
+    }
+
+    return name;
+}
+
 /* game variables */
 let deck = [];
 let calledCards = [];
@@ -797,13 +822,13 @@ function displayCurrentCard() {
 
     if (currentCardName) {
         currentCardName.removeAttribute("data-translate");
-        currentCardName.textContent = name;
+        currentCardName.textContent = getCardDisplayName(currentCard);
         currentCardName.lang = "es";
     }
 
     if (calledCardName) {
         calledCardName.removeAttribute("data-translate");
-        calledCardName.textContent = name;
+        calledCardName.textContent = getCardDisplayName(currentCard);
         calledCardName.lang = "es";
     }
 }
@@ -825,7 +850,7 @@ function displayPreviousCard() {
 
     if (previousCardName) {
         previousCardName.removeAttribute("data-translate");
-        previousCardName.textContent = name;
+        previousCardName.textContent = getCardDisplayName(previousCard);
         previousCardName.lang = "es";
     }
 }
@@ -1208,7 +1233,7 @@ function displayGameResults(winner, totalPot) {
     resultsCardsPlayed.textContent = calledCards.length;
 
     winningCard.removeAttribute("data-translate");
-    winningCard.textContent = getCardName(currentCard);
+    winningCard.textContent = getCardDisplayName(currentCard);
     winningCard.lang = "es";
 
     resultsTime.textContent = gameTimerDisplay.textContent;
