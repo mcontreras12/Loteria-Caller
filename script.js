@@ -453,7 +453,16 @@ const translations = {
         managePlayers: "Manage Players",
         chooseDeck: "Choose Deck",
         gameSetup: "Game Setup",
-        cardSpeed: "Card Speed"
+        cardSpeed: "Card Speed",
+
+        homeTitle: "Lotería - Home",
+        playersTitle: "Lotería - Players",
+        gameTitle: "Lotería - Game",
+        settingsTitle: "Lotería - Settings",
+
+        mainNavigation: "Main navigation",
+        footerNavigation: "Footer navigation",
+        settingsNavigation: "Settings navigation"
     },
 
     es: {
@@ -564,7 +573,16 @@ const translations = {
         managePlayers: "Administrar Jugadores",
         chooseDeck: "Elegir Baraja",
         gameSetup: "Preparación del Juego",
-        cardSpeed: "Velocidad de las Cartas"
+        cardSpeed: "Velocidad de las Cartas",
+
+        homeTitle: "Lotería - Inicio",
+        playersTitle: "Lotería - Jugadores",
+        gameTitle: "Lotería - Juego",
+        settingsTitle: "Lotería - Configuración",
+
+        mainNavigation: "Navegación principal",
+        footerNavigation: "Navegación del pie de página",
+        settingsNavigation: "Navegación de configuración"
     }
 };
 
@@ -602,6 +620,22 @@ function translateWebsite() {
         if (selectedTranslations[key] !== undefined) {
 
             element.placeholder = selectedTranslations[key];
+        }
+    });
+
+    const translateAriaLabels = 
+        document.querySelectorAll("[data-translate-aria]");
+
+    translateAriaLabels.forEach(function(element) {
+
+        const key = element.dataset.translateAria;
+
+        if (selectedTranslations[key] !== undefined) {
+
+            element.setAttribute(
+                "aria-label",
+                selectedTranslations[key]
+            );
         }
     });
 }

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loteria - Game</title>
+    <title data-translate="gameTitle">Loteria - Game</title>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
 </head>
@@ -13,7 +13,7 @@
      <header>
         <h1 data-translate="siteTitle">Loteria Caller</h1>
         
-        <nav aria-label="Main navigation">
+        <nav aria-label="Main navigation" data-translate-aria="mainNavigation">
             <ul>
                 <li><a href="index.html" data-translate="home">Home</a></li>
                 <li><a href="players.html" data-translate="players">Players</a></li>
@@ -36,7 +36,7 @@
                     <!-- images to be added later for the cards to be displayed-->
                     <figure>
                         <img id="current-card-image" alt="No card called yet" hidden>
-                        <figcaption id="current-card-name" data-translate="readyToPlay">Ready to Play</figcaption>
+                        <figcaption id="current-card-name" data-translate="readyToPlay" aria-live="polite" aria-atomic="true">Ready to Play</figcaption>
                     </figure>
                  </section>
 
@@ -213,7 +213,7 @@
      </main>
 
      <footer>
-        <nav aria-label="Footer navigation">
+        <nav aria-label="Footer navigation" data-translate-aria="footerNavigation">
             <ul>
                 <li><a href="index.html" data-translate="home">Home</a></li>
                 <li><a href="players.html" data-translate="players">Players</a></li>
