@@ -51,7 +51,7 @@ function displayPlayers () {
         const actionCell = document.createElement("td");
 
         const removeButton = document.createElement("button");
-        removeButton.textContent = "Remove";
+        removeButton.textContent = translateText("remove");
         removeButton.type = "button";
 
         removeButton.addEventListener("click", function() {
@@ -82,7 +82,7 @@ if (addPlayerForm) {
         const playerName = playerNameInput.value.trim();
 
         if (playerName === "") {
-            alert("Enter player name.");
+            alert(translateText("enterPlayerName"));
             return;
         }
 
@@ -145,7 +145,7 @@ function displayHomePlayers() {
 
     if (players.length === 0) {
         const message = document.createElement("li");
-        message.textContent = "No players added yet.";
+        message.textContent = translateText("noPlayers");
         homePlayerList.appendChild(message);
         return;
     }
@@ -159,9 +159,6 @@ function displayHomePlayers() {
         homePlayerList.appendChild(listItem);
     });
 }
-
-/* initializing home player list */
-displayHomePlayers();
 
 /* Round Contributions */
 
@@ -196,7 +193,7 @@ if (contributionForm) {
         const amount = Number(contributionInput.value);
 
         if (!Number.isFinite(amount) || amount <= 0) {
-            alert("Enter a valid contribution amount.");
+            alert(translateText("invalidContribution"));
             return;
         }
 
@@ -216,6 +213,356 @@ if (contributionInput) {
 }
 
 updateRoundPot();
+
+/* Website Settings */
+
+/* default settings */
+
+const defaultSettings = {
+    callSpeed: "medium",
+    autoCalling: "off",
+    cardVoice: "on",
+    voiceVolume: 75,
+    language: "en",
+    deckStyle: "classic",
+    cardNumbers: "on"
+};
+
+/* load the saved settings */
+let settings = {
+    ...defaultSettings, ...JSON.parse(localStorage.getItem("loteriaSettings") || "{}")
+};
+
+/* constants for the settings page */
+const settingsForm = document.querySelector("#settings-form");
+const settingsLanguage = document.querySelector("#settings-language");
+const voiceVolume = document.querySelector("#voice-volume");
+const deckStyle = document.querySelector("#deck-style");
+
+/* constants for quick settings in home page */
+
+/* function that will save settings */
+function saveSettings() {
+
+    localStorage.setItem("loteriaSettings", JSON.stringify(settings));
+}
+
+/* function that will display the saved settings */
+function displaySettings() {
+
+    if (!settingsForm) {
+        return;
+    }
+
+    settingsForm.elements["call-speed"].value = settings.callSpeed;
+
+    settingsForm.elements["auto-calling-setting"].value = settings.autoCalling;
+
+    settingsForm.elements["card-voice"].value = settings.cardVoice;
+
+    voiceVolume.value = settings.voiceVolume;
+
+    settingsLanguage.value = settings.language;
+
+    deckStyle.value = settings.deckStyle;
+
+    settingsForm.elements["card-numbers"].value = settings.cardNumbers;
+}
+
+/* event listener that saves settings */
+if (settingsForm) {
+
+    settingsForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        settings.callSpeed = settingsForm.elements["call-speed"].value;
+
+        settings.autoCalling = settingsForm.elements["auto-calling-setting"].value;
+
+        settings.cardVoice = settingsForm.elements["card-voice"].value;
+
+        settings.voiceVolume = Number(voiceVolume.value);
+
+        settings.language = settingsLanguage.value;
+
+        settings.deckStyle = deckStyle.value;
+
+        settings.cardNumbers = settingsForm.elements["card-numbers"].value;
+
+        saveSettings();
+
+        translateWebsite();
+
+        alert(translations[settings.language].settingsSaved);
+    });
+}
+
+/* Website Translation */
+
+/* dictionary for the website to translate */
+const translations = {
+
+    en: {
+        siteTitle: "Lotería Caller",
+        home: "Home",
+        players: "Players",
+        game: "Game",
+        settings: "Settings",
+        about: "About",
+        help: "Help",
+
+        gameSettings: "Game Settings",
+        voiceAudio: "Voice/Audio",
+        websiteLanguage: "Website Language",
+        deckOptions: "Deck Options",
+        callingSpeed: "Calling Speed",
+        slow: "Slow",
+        medium: "Medium",
+        fast: "Fast",
+        autoCall: "Auto Call",
+        on: "On",
+        off: "Off",
+        cardVoice: "Card Voice",
+        voiceVolume: "Voice Volume",
+        languageDescription: "Select your preferred language for the website. Card announcements will remain in Spanish.",
+        displayLanguage: "Display Language",
+        deckStyle: "Deck Style",
+        classic: "Classic",
+        cardNumbers: "Display Card Numbers",
+        saveSettings: "Save Settings",
+        settingsSaved: "Settings saved!",
+
+        playersDescription: "Add players and track winnings",
+        addPlayer: "Add Player",
+        playerName: "Player Name",
+        playerNamePlaceholder: "Enter player name",
+        playerList: "Current Players",
+        player: "Player",
+        totalWon: "Total Won",
+        action: "Actions",
+        remove: "Remove",
+        enterPlayerName: "Enter player name.",
+        noPlayers: "No players added yet.",
+
+        roundContributions: "Round Contributions",
+        contributionDescription: "Set the amount that each player contributes for each round.",
+        contributionAmount: "Contribution Amount ($)",
+        setContribution: "Set Contribution",
+        totalRoundPot: "Total Round Pot",
+        invalidContribution: "Enter a valid contribution amount.",
+
+        playerSummary: "Player Summary",
+        totalPlayers: "Total Players",
+        totalWinnings: "Total Winnings",
+
+        playGame: "Play Game",
+        startGame: "Start Game",
+        backToHome: "Back to Home",
+
+        gameCaller: "Game Caller",
+        currentCard: "Current Card",
+        readyToPlay: "Ready to Play",
+        cardControls: "Card Controls",
+        none: "None",
+        playCardAudio: "Play Card Audio",
+        nextCard: "Next Card",
+        automaticCalling: "Automatic Calling",
+        previousCard: "Previous Card",
+
+        gameProgress: "Game Progress",
+        deckProgress: "Deck Progress",
+        cards: "Cards",
+        timeElapsed: "Time Elapsed",
+
+        roundWinner: "Round Winner",
+        declareWinner: "Declare Winner",
+        selectWinner: "Select Winner",
+        choosePlayer: "Choose Player",
+        confirmWinner: "Confirm Winner",
+        cancel: "Cancel",
+
+        amountWon: "Amount Won",
+        playerWinnings: "Player Winnings",
+        gameStats: "Game Stats",
+        cardsPlayed: "Cards Played",
+        winningCard: "Winning Card",
+        timePlayed: "Time Played",
+        playAgain: "Play Again?",
+        newGame: "New Game",
+        wins: "Wins!",
+
+        allCardsCalled: "All cards have been called.",
+        addPlayersFirst: "Add players before declaring a winner.",
+        startGameFirst: "Start the game first.",
+        selectWinnerAlert: "Select a winner.",
+
+        noCardCalled: "No card called yet",
+        noPreviousCard: "No previous card",
+
+        managePlayers: "Manage Players",
+        chooseDeck: "Choose Deck",
+        gameSetup: "Game Setup",
+        cardSpeed: "Card Speed"
+    },
+
+    es: {
+        siteTitle: "Cantador de Lotería",
+        home: "Inicio",
+        players: "Jugadores",
+        game: "Juego",
+        settings: "Configuración",
+        about: "Acerca de",
+        help: "Ayuda",
+
+        gameSettings: "Configuración del Juego",
+        voiceAudio: "Voz/Audio",
+        websiteLanguage: "Idioma del Sitio Web",
+        deckOptions: "Opciones de la Baraja",
+        callingSpeed: "Velocidad del Cantador",
+        slow: "Lenta",
+        medium: "Media",
+        fast: "Rápida",
+        autoCall: "Canto Automático",
+        on: "Activado",
+        off: "Desactivado",
+        cardVoice: "Voz de las Cartas",
+        voiceVolume: "Volumen de Voz",
+        languageDescription: "Selecciona tu idioma preferido para el sitio web. Las cartas se seguirán anunciando en español.",
+        displayLanguage: "Idioma de Visualización",
+        deckStyle: "Estilo de la Baraja",
+        classic: "Clásico",
+        cardNumbers: "Mostrar Números de las Cartas",
+        saveSettings: "Guardar Configuración",
+        settingsSaved: "¡Configuración guardada!",
+
+        playersDescription: "Agrega jugadores y lleva un registro de las ganancias",
+        addPlayer: "Agregar Jugador",
+        playerName: "Nombre del Jugador",
+        playerNamePlaceholder: "Ingresa el nombre del jugador",
+        playerList: "Jugadores Actuales",
+        player: "Jugador",
+        totalWon: "Total Ganado",
+        action: "Acciones",
+        remove: "Eliminar",
+        enterPlayerName: "Ingresa el nombre del jugador.",
+        noPlayers: "Aún no se han agregado jugadores.",
+
+        roundContributions: "Aportaciones por Ronda",
+        contributionDescription: "Establece la cantidad que aporta cada jugador por ronda.",
+        contributionAmount: "Cantidad de Aportación ($)",
+        setContribution: "Establecer Aportación",
+        totalRoundPot: "Pozo Total de la Ronda",
+        invalidContribution: "Ingresa una cantidad de aportación válida.",
+
+        playerSummary: "Resumen de Jugadores",
+        totalPlayers: "Total de Jugadores",
+        totalWinnings: "Ganancias Totales",
+
+        playGame: "Jugar",
+        startGame: "Iniciar Juego",
+        backToHome: "Volver al Inicio",
+
+        backToHome: "Volver al Inicio",
+
+
+        gameCaller: "Cantador de Lotería",
+        currentCard: "Carta Actual",
+        readyToPlay: "Listo para Jugar",
+        cardControls: "Controles de las Cartas",
+        none: "Ninguna",
+        playCardAudio: "Reproducir Audio de la Carta",
+        nextCard: "Siguiente Carta",
+        automaticCalling: "Canto Automático",
+        previousCard: "Carta Anterior",
+
+
+        gameProgress: "Progreso del Juego",
+        deckProgress: "Progreso de la Baraja",
+        cards: "Cartas",
+        timeElapsed: "Tiempo Transcurrido",
+
+
+        roundWinner: "Ganador de la Ronda",
+        declareWinner: "Declarar Ganador",
+        selectWinner: "Seleccionar Ganador",
+        choosePlayer: "Elegir Jugador",
+        confirmWinner: "Confirmar Ganador",
+        cancel: "Cancelar",
+
+
+        amountWon: "Cantidad Ganada",
+        playerWinnings: "Ganancias de los Jugadores",
+        gameStats: "Estadísticas del Juego",
+        cardsPlayed: "Cartas Jugadas",
+        winningCard: "Carta Ganadora",
+        timePlayed: "Tiempo de Juego",
+        playAgain: "¿Jugar de Nuevo?",
+        newGame: "Nuevo Juego",
+        wins: "¡Ganó!",
+
+
+        allCardsCalled: "Se han cantado todas las cartas.",
+        addPlayersFirst: "Agrega jugadores antes de declarar un ganador.",
+        startGameFirst: "Inicia el juego primero.",
+        selectWinnerAlert: "Selecciona un ganador.",
+
+
+        noCardCalled: "Aún no se ha cantado ninguna carta",
+        noPreviousCard: "No hay carta anterior",
+
+        managePlayers: "Administrar Jugadores",
+        chooseDeck: "Elegir Baraja",
+        gameSetup: "Preparación del Juego",
+        cardSpeed: "Velocidad de las Cartas"
+    }
+};
+
+/* function that translates the website */
+function translateWebsite() {
+
+    const language = settings.language;
+
+    const selectedTranslations =
+        translations[language] || translations.en;
+
+    document.documentElement.lang =
+        translations[language] ? language : "en";
+
+    const translatableElements =
+        document.querySelectorAll("[data-translate]");
+
+    translatableElements.forEach(function(element) {
+
+        const key = element.dataset.translate;
+
+        if (selectedTranslations[key] !== undefined) {
+
+            element.textContent = selectedTranslations[key];
+        }
+    });
+
+    const translatablePlaceholders =
+        document.querySelectorAll("[data-translate-placeholder]");
+
+    translatablePlaceholders.forEach(function(element) {
+
+        const key = element.dataset.translatePlaceholder;
+
+        if (selectedTranslations[key] !== undefined) {
+
+            element.placeholder = selectedTranslations[key];
+        }
+    });
+}
+
+/* function that translates dynamix text */
+function translateText(key) {
+
+    const selectedTranslations = translations[settings.language] || translations.en;
+
+    return selectedTranslations[key] || key;
+}
 
 /* Card Caller */
 
@@ -347,8 +694,12 @@ let previousCard = null;
 
 /* variables for automatic calling */
 let autoCallTimer = null;
-let autoCallEnabled = false;
-let callingSpeed = 5000;
+let autoCallEnabled = settings.autoCalling === "on";
+let callingSpeed = {
+    slow: 8000,
+    medium: 5000,
+    fast: 3000
+}[settings.callSpeed] || 5000;
 
 /* variables for timer */
 let gameTimer = null;
@@ -356,8 +707,8 @@ let elapsedSeconds = 0;
 let gameStartTime = null;
 
 /* variables for caller */
-let audioEnabled = true;
-let callingLanguage = "es-MX";
+let audioEnabled = settings.cardVoice === "on";
+const callingLanguage = "es-MX";
 
 /* variable to winner selections */
 let roundFinished = false;
@@ -405,11 +756,15 @@ function displayCurrentCard() {
     currentCardImage.hidden = false;
 
     if (currentCardName) {
+        currentCardName.removeAttribute("data-translate");
         currentCardName.textContent = name;
+        currentCardName.lang = "es";
     }
 
     if (calledCardName) {
+        calledCardName.removeAttribute("data-translate");
         calledCardName.textContent = name;
+        calledCardName.lang = "es";
     }
 }
 
@@ -429,7 +784,9 @@ function displayPreviousCard() {
     previousCardImage.hidden = false;
 
     if (previousCardName) {
+        previousCardName.removeAttribute("data-translate");
         previousCardName.textContent = name;
+        previousCardName.lang = "es";
     }
 }
 
@@ -456,7 +813,7 @@ function speakCard() {
 
     announcement.pitch = 1;
 
-    announcement.volume = 1;
+    announcement.volume = settings.voiceVolume / 100;
 
     window.speechSynthesis.speak(announcement);
 }
@@ -464,12 +821,12 @@ function speakCard() {
 /* function to call the next card */
 function callNextCard() {
 
-    if (roundFInished || selectingWinner) {
+    if (roundFinished || selectingWinner) {
         return;
     }
 
     if (deck.length === 0) {
-        alert("All cards have been called");
+        alert(translateText("allCardsCalled"));
         return;
     }
 
@@ -649,7 +1006,7 @@ function resetGame() {
 
         currentCardImage.removeAttribute("src");
 
-        currentCardImage.alt = "No card called";
+        currentCardImage.alt = translateText("noCardCalled");
     }
 
     if (previousCardImage) {
@@ -658,22 +1015,34 @@ function resetGame() {
 
         previousCardImage.removeAttribute("src");
 
-        previousCardImage.alt = "No previous card";
+        previousCardImage.alt = translateText("noPreviousCard");
     }
 
     if (currentCardName) {
 
-        currentCardName.textContent = "Ready to Play";
+        currentCardName.textContent = translateText("readyToPlay");
+
+        currentCardName.removeAttribute("lang");
+
+        currentCardName.textContent = translateText("readyToPlay");
     }
 
     if (previousCardName) {
 
-        previousCardName.textContent = "None";
+        previousCardName.textContent = translateText("none");
+
+        previousCardName.removeAttribute("lang");
+
+        previousCardName.textContent = translateText("none");
     }
 
     if (calledCardName) {
 
-        calledCardName.textContent = "None";
+        calledCardName.textContent = translateText("none");
+
+        calledCardName.removeAttribute("lang");
+
+        calledCardName.textContent = translateText("none");
     }
 
     if (cardsCalledDisplay) {
@@ -690,7 +1059,12 @@ function displayWinnerSelection() {
     }
 
     if (players.length === 0) {
-        alert("Add players before declaring a winner.")
+        alert(translateText("addPlayersFirst"));
+        return;
+    }
+
+    if (currentCard === null) {
+        alert(translateText("startGameFirst"));
         return;
     }
 
@@ -698,7 +1072,15 @@ function displayWinnerSelection() {
 
     selectingWinner = true;
 
-    winnerPlayer.innerHTML = '<option value="">Choose Player</option>';
+    winnerPlayer.innerHTML = "";
+
+    const defaultOption = document.createElement("option");
+
+    defaultOption.value = "";
+
+    defaultOption.textContent = translateText("choosePlayer");
+
+    winnerPlayer.appendChild(defaultOption);
 
     players.forEach(function(player) {
         const option = document.createElement("option");
@@ -737,7 +1119,7 @@ function confirmWinner() {
     const selectedPlayerId = winnerPlayer.value;
 
     if (selectedPlayerId === "") {
-        alert("Select a winner.");
+        alert(translateText("selectWinnerAlert"));
         return;
     }
 
@@ -772,13 +1154,22 @@ function confirmWinner() {
 /* function that displays the game results */
 function displayGameResults(winner, totalPot) {
 
-    winnerMessage.textContent = winnner.name + "Wins!";
+    if (settings.language === "es") {
+
+        winnerMessage.textContent = "¡" + winner.name + " ganó!";
+
+    } else {
+
+        winnerMessage.textContent = winner.name + " " + translateText("wins");
+    }
 
     winnerAmount.textContent = totalPot.toFixed(2);
 
     resultsCardsPlayed.textContent = calledCards.length;
 
+    winningCard.removeAttribute("data-translate");
     winningCard.textContent = getCardName(currentCard);
+    winningCard.lang = "es";
 
     resultsTime.textContent = gameTimerDisplay.textContent;
 
@@ -794,7 +1185,7 @@ function displayGameResults(winner, totalPot) {
 
         const winningsCell = document.createElement("td");
 
-        winningsCell.textContent = "$" + player.winnigs.toFixed(2);
+        winningsCell.textContent = "$" + player.winnings.toFixed(2);
 
         row.appendChild(nameCell);
 
@@ -808,10 +1199,19 @@ function displayGameResults(winner, totalPot) {
     gameResults.hidden = false;
 }
 
+/* event listener to declare a winner */
+if (declareWinnerButton) {
+
+    declareWinnerButton.addEventListener("click", function() {
+
+        displayWinnerSelection();
+    });
+}
+
 /* event listener to confirm a winner */
 if (confirmWinnerButton) {
 
-    confirmedWinnerButton.addEventListener("click", function() {
+    confirmWinnerButton.addEventListener("click", function() {
 
         confirmWinner();
     });
@@ -841,7 +1241,12 @@ if (nextCardButton) {
     nextCardButton.addEventListener("click", function() {
 
         if (calledCards.length === 0) {
-            startGame();
+            if (autoCallEnabled) {
+                startAutoCall();
+            } else {
+                startGame();
+            }
+            
         } else {
             callNextCard();
         }
@@ -854,6 +1259,16 @@ if (newGameButton) {
     newGameButton.addEventListener("click", function() {
 
         startGame();
+
+        if (settings.autoCalling === "on") {
+            autoCallEnabled = true;
+
+            autoCallOptions.forEach(function(option) {
+                option.checked = option.value === "on";
+            });
+
+            startAutoCall();
+        }
 
         document.querySelector("#game-results").hidden = true;
 
@@ -902,7 +1317,24 @@ gameSpeedOptions.forEach(function(option) {
     });
 });
 
+/* display the saved game preferences */
+function applyGameSettings() {
+    
+    autoCallOptions.forEach(function(option) {
+
+        option.checked = option.value === settings.autoCalling;
+    });
+
+    gameSpeedOptions.forEach(function(option) {
+
+        option.checked = option.value === settings.callSpeed;
+    });
+}
+
 /* initialize the pages */
 displayPlayers();
 displayHomePlayers();
 updateRoundPot();
+displaySettings();
+applyGameSettings();
+translateWebsite();

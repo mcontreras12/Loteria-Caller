@@ -11,14 +11,14 @@
 
     <!-- header that is displayed on every page-->
      <header>
-        <h1>Loteria Caller</h1>
+        <h1 data-translate="siteTitle">Loteria Caller</h1>
         
         <nav aria-label="Main navigation">
             <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="players.html">Players</a></li>
-                <li><a href="game.html" aria-current="page">Game</a></li>
-                <li><a href="settings.html">Settings</a></li>
+                <li><a href="index.html" data-translate="home">Home</a></li>
+                <li><a href="players.html" data-translate="players">Players</a></li>
+                <li><a href="game.html" data-translate="game" aria-current="page">Game</a></li>
+                <li><a href="settings.html" data-translate="settings">Settings</a></li>
             </ul>
         </nav>
     </header>
@@ -27,59 +27,62 @@
      <main>
         <!-- game screen that will be displayed while round is being played-->
          <section id="active-game">
-            <h2>Game Caller</h2>
+            <h2 data-translate="gameCaller">Game Caller</h2>
             <div class="game-content">
                 <!-- displays current card-->
                  <section id="card-display">
-                    <h3>Current Card</h3>
+                    <h3 data-translate="currentCard">Current Card</h3>
 
                     <!-- images to be added later for the cards to be displayed-->
                     <figure>
                         <img id="current-card-image" alt="No card called yet" hidden>
-                        <figcaption id="current-card-name">Ready to Play</figcaption>
+                        <figcaption id="current-card-name" data-translate="readyToPlay">Ready to Play</figcaption>
                     </figure>
                  </section>
 
                  <!-- controls for the cards being called-->
                   <section id="caller-controls">
-                    <h3>Card Controls</h3>
+                    <h3 data-translate="cardControls">Card Controls</h3>
 
                     <!-- current card being displayed-->
-                     <p>Current Card: <span id="called-card-name">None</span></p>
+                     <p>
+                        <span data-translate="currentCard">Current Card</span>:
+                        <span id="called-card-name" data-translate="none">None</span>
+                    </p>
 
                      <!-- hopefully audio that will call the card-->
-                      <button type="button" id="play-audio">Play Card Audio</button>
+                      <button type="button" id="play-audio" data-translate="playCardAudio">Play Card Audio</button>
 
                     <!-- next card button-->
-                     <button type="button" id="next-card">Next Card</button>
+                     <button type="button" id="next-card" data-translate="nextCard">Next Card</button>
 
                      <!-- settings for the card to be called automatically without the user having to prompt it-->
                       <fieldset>
-                        <legend>Automatic Calling</legend>
+                        <legend data-translate="automaticCalling">Automatic Calling</legend>
                         <label>
                             <input type="radio" name="auto-call" value="on">
-                            On
+                            <span data-translate="on">On</span>
                         </label>
                         <label>
                             <input type="radio" name="auto-call" value="off" checked>
-                            Off
+                            <span data-translate="off">Off</span>
                         </label>
                       </fieldset>
 
                       <!-- calling speed-->
                        <fieldset>
-                        <legend>Calling Speed</legend>
+                        <legend data-translate="callingSpeed">Calling Speed</legend>
                         <label>
                             <input type="radio" name="game-speed" value="slow">
-                            Slow
+                            <span data-translate="slow">Slow</span>
                         </label>
                         <label>
                             <input type="radio" name="game-speed" value="medium" checked>
-                            Medium
+                            <span data-translate="medium">Medium</span>
                         </label>
                         <label>
                             <input type="radio" name="game-speed" value="fast">
-                            Fast
+                            <span data-translate="fast">Fast</span>
                         </label>
                        </fieldset>
                   </section>
@@ -87,46 +90,57 @@
                   <!-- display previous called on screen so that users can still see it-->
                 <section id="previous-card">
 
-                    <h3>Previous Card</h3>
+                    <h3 data-translate="previousCard">Previous Card</h3>
 
                     <figure>
                         <img id="previous-card-image" alt="No previous card" hidden>
-                        <figcaption id="previous-card-name">None</figcaption>
+                        <figcaption id="previous-card-name" data-translate="none">None</figcaption>
                     </figure>
                 </section>
             </div>
 
             <!-- information on current round/game-->
             <section id="game-information">
-                <h3>Game Progress</h3>
+                <h3 data-translate="gameProgress">Game Progress</h3>
 
-                <p>Deck Progress: <span id="cards-called">0</span> / <span id="total-cards">54</span>Cards</p>
+                <p>
+                    <span data-translate="deckProgress">Deck Progress</span>:
+                    <span id="cards-called">0</span> /
+                    <span id="total-cards">54</span>
+                    <span data-translate="cards">Cards</span>
+                </p>
 
-                <p>Time Elapsed: <span id="game-timer">00:00</span></p>
+                <p>
+                    <span data-translate="timeElapsed">Time Elapsed</span>:
+                    <span id="game-timer">00:00</span>
+                </p>
 
-                <p>Players: <span id="game-player-count">0</span></p>
+                <p>
+                    <span data-translate="players">Players</span>:
+                    <span id="game-player-count">0</span>
+                </p>
             </section>
 
             <!-- winner is declared when user prompts-->
              <section id="winner-controls">
-                <h3>Round Winner</h3>
+                <h3 data-translate="roundWinner">Round Winner</h3>
 
-                <button type="button" id="declare-winner">Declare Winner</button>
+                <button type="button" id="declare-winner" data-translate="declareWinner">Declare Winner</button>
 
                 <!-- selecting the winne from the players-->
 
                 <div id="winner-selection" hidden>
-                    <label for="winner-player">Select Winner</label>
+                    <label for="winner-player" data-translate="selectWinner">Select Winner</label>
 
                     <select id="winner-player">
-                        <option value="">Choose Player</option>
+                        <option value="" data-translate="choosePlayer">Choose Player</option>
                         <!-- javascript will add player from list-->
                     </select>
 
                     <!-- button to confrim winner-->
-                    <button type="button" id="confirm-winner">Confirm Winner</button>
+                    <button type="button" id="confirm-winner" data-translate="confirmWinner">Confirm Winner</button>
                     <!-- button to remove winner (may remove)-->
-                    <button type="button" id="cancel-winner">Cancel</button>
+                    <button type="button" id="cancel-winner" data-translate="cancel">Cancel</button>
 
                 </div>
              </section>
@@ -140,21 +154,24 @@
             <section id="winner-announcement">
                 <h2 id="winner-message">Player Win</h2>
 
-                <p>Amount Won: $<span id="winner-amount">0.00</span></p>
+                <p>
+                    <span data-translate="amountWon">Amount Won</span>:
+                    $<span id="winner-amount">0.00</span>
+                </p>
             </section>
 
             <!-- displays results of the win-->
             <div class="results-content">
                 
                 <section id="results-players">
-                    <h3>Player Winnings</h3>
+                    <h3 data-translate="playerWinnings">Player Winnings</h3>
 
                     <!-- table that shows the results-->
                     <table id="results-table">
                         <thead>
                             <tr>
-                                <th scope="col">Player</th>
-                                <th scope="col">Total Won</th>
+                                <th scope="col" data-translate="player">Player</th>
+                                <th scope="col" data-translate="totalWon">Total Won</th>
                             </tr>
                         </thead>
 
@@ -166,21 +183,30 @@
 
                 <!-- game/round stats to be displayed (may be removed)-->
                 <section id="game-stats">
-                    <h3>Game Stats</h3>
+                    <h3 data-translate="gameStats">Game Stats</h3>
 
-                    <p>Cards Played: <span id="results-cards-played">0</span></p>
-                    <p>Winning Card: <span id="winning-card">None</span></p>
-                    <p>Time Played: <span id="results-time">00:00</span></p>
+                    <p>
+                        <span data-translate="cardsPlayed">Cards Played</span>:
+                        <span id="results-cards-played">0</span>
+                    </p>
+                    <p>
+                        <span data-translate="winningCard">Winning Card</span>:
+                        <span id="winning-card" data-translate="none">None</span>
+                    </p>
+                    <p>
+                        <span data-translate="timePlayed">Time Played</span>:
+                        <span id="results-time">00:00</span>
+                    </p>
                 </section>
             </div>
 
             <!-- choices for after results are diplayed-->
             <section id="results-actions">
-                <h3>Play Again?</h3>
+                <h3 data-translate="playAgain">Play Again?</h3>
 
-                <button type="button" id="new-game">New Game</button>
+                <button type="button" id="new-game" data-translate="newGame">New Game</button>
 
-                <a href="index.html">Home</a>
+                <a href="index.html" data-translate="home">Home</a>
             </section>
         </section>
 
@@ -189,9 +215,9 @@
      <footer>
         <nav aria-label="footer-navigation">
             <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#help">Help</a></li>
+                <li><a href="#home" data-translate="home">Home</a></li>
+                <li><a href="#about" data-translate="about">About</a></li>
+                <li><a href="#help" data-translate="help">Help</a></li>
             </ul>
         </nav>
      </footer>

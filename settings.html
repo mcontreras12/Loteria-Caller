@@ -11,14 +11,14 @@
     
     <!-- header that is displayed for every page-->
     <header>
-        <h1>Loteria Caller</h1>
+        <h1 data-translate="siteTitle">Loteria Caller</h1>
         
         <nav aria-label="Main navigation">
             <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="players.html">Players</a></li>
-                <li><a href="game.html">Game</a></li>
-                <li><a href="settings.html" aria-current="page">Settings</a></li>
+                <li><a href="index.html" data-translate="home">Home</a></li>
+                <li><a href="players.html" data-translate="players">Players</a></li>
+                <li><a href="game.html" data-translate="game">Game</a></li>
+                <li><a href="settings.html" data-translate="settings" aria-current="page">Settings</a></li>
             </ul>
         </nav>
     </header>
@@ -28,111 +28,114 @@
 
         <section id="settings-page">
 
-            <h2>Settings</h2>
+            <h2 data-translate="settings">Settings</h2>
 
             <!-- display how the settings will bevdisplayed-->
             <div class="settings-layout">
 
                 <nav id="settings-sidebar" aria-label="Settings navigation">
                     <ul>
-                        <li><a href="#game-settings">Game Settings</a></li>
-                        <li><a href="#voice-settings">Voice/Audio</a></li>
-                        <li><a href="#language-settings">Language</a></li>
-                        <li><a href="#deck-settings">Deck Options</a></li>
+                        <li><a href="#game-settings" data-translate="gameSettings">Game Settings</a></li>
+                        <li><a href="#voice-settings" data-translate="voiceAudio">Voice/Audio</a></li>
+                        <li><a href="#language-settings" data-translate="websiteLanguage">Website Language</a></li>
+                        <li><a href="#deck-settings" data-translate="deckOptions">Deck Options</a></li>
                     </ul>
                 </nav>
 
                 <!-- form for settings to be displayed-->
                 <form id="settings-form">
                     <section id="game-settings">
-                        <h3>Game Settings</h3>
+                        <h3 data-translate="gameSettings">Game Settings</h3>
 
                         <!-- calling speed settings-->
                         <fieldset>
-                            <legend>Calling Speed</legend>
+                            <legend data-translate="callingSpeed">Calling Speed</legend>
 
                             <label>
                                 <input type="radio" name="call-speed" value="slow">
-                                Slow
+                                <span data-translate="slow">Slow</span>
                             </label>
                             <label>
-                                <input type="radio" name="call-speed" value="medium">
-                                Medium
+                                <input type="radio" name="call-speed" value="medium" checked>
+                                <span data-translate="medium">Medium</span>
                             </label>
                             <label>
                                 <input type="radio" name="call-speed" value="fast">
-                                Fast
+                                <span data-translate="fast">Fast</span>
                             </label>
                         </fieldset>
 
                         <!-- automatic calling settings-->
                         <fieldset>
 
-                            <legend>Auto Call</legend>
+                            <legend data-translate="autoCall">Auto Call</legend>
 
-                            <label> <input type="radio" name="auto-calling-setting" value="on">On</label>
+                            <label> <input type="radio" name="auto-calling-setting" value="on">
+                                <span data-translate="on">On</span>
+                            </label>
 
-                            <label><input type="radio" name="auto-calling-setting" value="off">Off</label>
+                            <label><input type="radio" name="auto-calling-setting" value="off" checked>
+                                <span data-translate="off">Off</span>
+                            </label>
 
                         </fieldset>
                     </section>
 
                     <!-- voice and audio settings for the calling-->
                      <section id="voice-settings">
-                        <h3>Voice/Audio</h3>
+                        <h3 data-translate="voiceAudio">Voice/Audio</h3>
 
                         <fieldset>
-                            <legend>Card Voice</legend>
+                            <legend data-translate="cardVoice">Card Voice</legend>
 
                             <!-- settings to turn the audio on or off-->
-                            <label><input type="radio" name="card-voice" value="on" checked>On</label>
+                            <label><input type="radio" name="card-voice" value="on" checked><span data-translate="on">On</span></label>
 
-                            <label><input type="radio" name="card-voice" value="off">Off</label>
+                            <label><input type="radio" name="card-voice" value="off"><span data-translate="off">Off</span></label>
 
                         </fieldset>
                             <!-- volume settings-->
-                            <label for="voice-volume">Voice Volume</label>
+                            <label for="voice-volume" data-translate="voiceVolume">Voice Volume</label>
                             <input type="range" id="voice-volume" name="voice-volume" min="0" max="100" value="75">
 
                      </section>
 
-                     <!-- language settings. hopefully this can work as i'd like to so that it can stay-->
+                     <!-- language settings for website-->
                     <section id="language-settings">
-                        <h3>Language</h3>
+                        <h3 data-translate="websiteLanguage"> Website Language</h3>
 
-                        <label for="settings-language">Select Language</label>
+                        <p data-translate="languageDescription">Select your preferred language for the website. Card announcements will remain in Spanish.</p>
 
-                        <select name="language" id="settings-language">
-                            <option value="en">English</option>
-                            <option value="es">Spanish</option>
-                        </select>
+                        <label for="settings-language" data-translate="displayLanguage">Display Language</label>
+
+                        <select name="language" id="settings-language"> <option value="en">English</option> <option value="es">Español</option></select>
 
                     </section>
 
                     <!-- deck settings for user to select-->
                     <section id="deck-settings">
 
-                        <h3>Deck Options</h3>
+                        <h3 data-translate="deckOptions">Deck Options</h3>
 
-                        <label for="deck-settings" name="deck-style"></label>
+                        <label for="deck-style" name="deck-style" data-translate="deckStyle">Deck Style</label>
 
-                        <select name="deck-style" id="deck-settings">
-                            <option value="classic">Classic</option>
+                        <select name="deck-style" id="deck-style">
+                            <option value="classic" data-translate="classic">Classic</option>
                         </select>
 
                         <fieldset>
                             <legend>Display Card Numbers</legend>
 
-                            <label> <input type="radio" name="card-numbers" value="on" checked>On</label>
+                            <label> <input type="radio" name="card-numbers" value="on" checked><span data-translate="on">On</span></label>
 
-                            <label><input type="radio" name="card-numbers" value="off">Off</label>
+                            <label><input type="radio" name="card-numbers" value="off"><span data-translate="off">Off</span></label>
 
                         </fieldset>
                     </section>
 
                     <!-- section in settings to save the selected settings-->
                     <div class="settings-actions">
-                        <button type="submit" id="save-settings">Save Settings</button>
+                        <button type="submit" id="save-settings" data-translate="saveSettings">Save Settings</button>
                     </div>
 
                 </form>
@@ -145,9 +148,9 @@
     <footer>
         <nav aria-label="footer-navigation">
             <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#help">Help</a></li>
+                <li><a href="#home" data-translate="home">Home</a></li>
+                <li><a href="#about" data-translate="about">About</a></li>
+                <li><a href="#help" data-translate="help">Help</a></li>
             </ul>
         </nav>
      </footer>

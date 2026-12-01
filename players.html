@@ -11,15 +11,15 @@
 
     <!-- header -->
      <header>
-        <h1>Loteria Caller</h1>
+        <h1 data-translate="siteTitle">Loteria Caller</h1>
 
         <!-- header naviagion for every page-->
         <nav aria-label="Main Navigation">
             <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="players.html" aria-current="page">Players</a></li>
-                <li><a href="game.html">Game</a></li>
-                <li><a href="settings.html">Settings</a></li>
+                <li><a href="index.html" data-translate="home">Home</a></li>
+                <li><a href="players.html" data-translate="players" aria-current="page">Players</a></li>
+                <li><a href="game.html" data-translate="game">Game</a></li>
+                <li><a href="settings.html" data-translate="settings">Settings</a></li>
             </ul>
         </nav>
      </header>
@@ -28,34 +28,34 @@
       <main>
         <!-- heading for players page-->
          <section id="players-header">
-            <h2>Players</h2>
-            <p>Add players and track winnings</p>
+            <h2 data-translate="players">Players</h2>
+            <p data-translate="playersDescription">Add players and track winnings</p>
          </section>
 
          <!-- player section to add players and such-->
           <section id="add-player">
-            <h2>Add Player</h2>
+            <h2 data-translate="addPlayer">Add Player</h2>
 
             <!-- form to add players-->
             <form id="add-player-form">
-                <label for="player-name">Player Name</label>
-                <input type="text" id="player-name" name="player-name" placeholder="Enter player name" required>
+                <label for="player-name" data-translate="playerName">Player Name</label>
+                <input type="text" id="player-name" name="player-name" placeholder="Enter player name" data-translate-placeholder="playerNamePlaceholder" required>
 
-                <button type="submit">Add Player</button>
+                <button type="submit" data-translate="addPlayer">Add Player</button>
             </form>
           </section>
 
           <!-- display list of current players-->
            <section id="players-section">
-            <h2>Current Players</h2>
+            <h2 data-translate="playerList">Current Players</h2>
             
             <!-- display player stats for that game session-->
              <table id="players-table">
                 <thead>
                     <tr>
-                        <th scope="col">Player</th>
-                        <th scope="col">Total Won</th>
-                        <th scope="col">Actions</th>
+                        <th scope="col" data-translate="player">Player</th>
+                        <th scope="col" data-translate="totalWon">Total Won</th>
+                        <th scope="col" data-translate="action">Actions</th>
                     </tr>
                 </thead>
 
@@ -67,36 +67,45 @@
 
            <!-- money for the rounds/ contributions by player-->
             <section id="round-contributions">
-                <h2>Round Contributions</h2>
-                <p>Set the amount that each player contributes for each round.</p>
+                <h2 data-translate="roundContributions">Round Contributions</h2>
+                <p data-translate="contributionDescription">Set the amount that each player contributes for each round.</p>
 
                 <!-- form for the players contribution-->
                  <form id="contribution-form">
-                    <label for="contribution-amount">Contribution Amount ($)</label>
+                    <label for="contribution-amount" data-translate="contributionAmount">Contribution Amount ($)</label>
 
                     <input type="number" id="contribution-amount" name="contribution-amount" min="0" step="0.25" placeholder="0.00" required>
 
-                    <button type="submit">Set Contribution</button>
+                    <button type="submit" data-translate="setContribution">Set Contribution</button>
                  </form>
 
                  <!-- display how much is in the pot per round-->
-                  <p>Total Round Pot: <span id="round-pot">0.00</span></p>
+                <p>
+                    <span data-translate="totalRoundPot">Total Round Pot</span>:
+                    <span id="round-pot">0.00</span>
+                </p>
             </section>
 
             <!-- player summary per round-->
              <section id="player-summary">
-                <h2>Player Summary</h2>
+                <h2 data-translate="playerSummary">Player Summary</h2>
 
-                <p>Total Players: <span id="total-players">0</span></p>
-                <p>Total Winnings: <span id="total-winnings">0.00</span></p>
+                <p>
+                    <span data-translate="totalPlayers">Total Players</span>:
+                    <span id="total-players">0</span>
+                </p>
+                <p>
+                    <span data-translate="totalWinnings">Total Winnings</span>:
+                    <span id="total-winnings">0.00</span>
+                </p>
              </section>
 
              <!-- game navigation section within players page-->
               <section id="player-actions">
-                <h2>Play Game</h2>
+                <h2 data-translate="playGame">Play Game</h2>
 
-                <a href="game.html">Start Game</a>
-                <a href="index.html">Back to Home</a>
+                <a href="game.html" data-translate="startGame">Start Game</a>
+                <a href="index.html" data-translate="backToHome">Back to Home</a>
               </section>
 
       </main>
@@ -104,9 +113,9 @@
       <footer>
         <nav aria-label="footer-navigation">
             <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#help">Help</a></li>
+                <li><a href="#home" data-translate="home">Home</a></li>
+                <li><a href="#about" data-translate="about">About</a></li>
+                <li><a href="#help" data-translate="help">Help</a></li>
             </ul>
         </nav>
       </footer>
