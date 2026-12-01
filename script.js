@@ -240,6 +240,9 @@ const voiceVolume = document.querySelector("#voice-volume");
 const deckStyle = document.querySelector("#deck-style");
 
 /* constants for quick settings in home page */
+const quickSettingsForm = document.querySelector("#quick-settings-form");
+const homeLanguage = document.querySelector("#home-language");
+const homeDeck = document.querySelector("#home-deck");
 
 /* function that will save settings */
 function saveSettings() {
@@ -269,6 +272,20 @@ function displaySettings() {
     settingsForm.elements["card-numbers"].value = settings.cardNumbers;
 }
 
+/* function that displays saved settings on the home page */
+function displayQuickSettings() {
+
+    if (!quickSettingsForm) {
+        return;
+    }
+
+    quickSettingsForm.elements["speed"].value = settings.callSpeed;
+
+    homeLanguage.value = settings.language;
+
+    homeDeck.value = settings.deckStyle;
+}
+
 /* event listener that saves settings */
 if (settingsForm) {
 
@@ -296,6 +313,29 @@ if (settingsForm) {
 
         alert(translations[settings.language].settingsSaved);
     });
+}
+
+/* event listener that saves the quick settings in home page */
+if (quickSettingsForm) {
+
+    quickSettingsForm.addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        settings.callSpeed = quickSettingsForm.elements["speed"].value;
+
+        settings.language = homeLanguage.value;
+
+        settings.deckStyle = homeDeck.value;
+
+        saveSettings();
+
+        translateWebsite();
+
+        displayHomePlayers();
+
+        alert(translateText("settingsSaved"));
+    })
 }
 
 /* Website Translation */
@@ -1336,5 +1376,6 @@ displayPlayers();
 displayHomePlayers();
 updateRoundPot();
 displaySettings();
+displayQuickSettings();
 applyGameSettings();
 translateWebsite();
