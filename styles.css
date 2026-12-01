@@ -3,8 +3,7 @@
 
 /* Imported Fonts */
 
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Ephesis&family=Kaushan+Script&family=Pacifico&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Ephesis&family=Kaushan+Script&family=Pacifico&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Pacifico&display=swap');
 
 /* CSS Reset */
 
@@ -170,7 +169,7 @@ header nav a {
     transition: color 0.3s ease;
 }
 
-header nav a:hover, header nav:focus-visible {
+header nav a:hover, header nav a:focus-visible {
     color: var(--gold);
 }
 
@@ -236,7 +235,7 @@ footer nav a:hover, footer nav a:focus-visible {
 
 /* hero section */
 #hero {
-    padding: var(--spacing-xl);
+    padding: var(--spacing-large) var(--spacing-small);
 }
 
 .hero-content {
@@ -319,14 +318,14 @@ footer nav a:hover, footer nav a:focus-visible {
 }
 
 /* players and quick settings */
-#players-preview, #quick-settings {
+#players-previews, #quick-settings {
     padding: var(--spacing-large);
     border: 2px solid var(--brown);
     border-radius: var(--border-radius);
     background-color: var(--white);
 }
 
-#players-preview h3, #quick-settings h3 {
+#players-previews h3, #quick-settings h3 {
     margin-bottom: var(--spacing-medium);
 }
 
@@ -344,7 +343,7 @@ footer nav a:hover, footer nav a:focus-visible {
 
 /* Add player */
 
-#players-preview a {
+#players-previews a {
     display: inline-block;
     padding: var(--spacing-small) var(--spacing-medium);
     background-color: var(--green);
@@ -352,7 +351,7 @@ footer nav a:hover, footer nav a:focus-visible {
     border-radius: var(--border-radius);
 }
 
-#players-preview a:hover {
+#players-previews a:hover {
     background-color: var(--red);
 }
 
@@ -406,7 +405,7 @@ footer nav a:hover, footer nav a:focus-visible {
     margin-bottom: var(--spacing-large);
 }
 
-#add-player h3 {
+#add-player h2 {
     margin-bottom: var(--spacing-medium);
 }
 
@@ -432,7 +431,7 @@ footer nav a:hover, footer nav a:focus-visible {
     margin-bottom: var(--spacing-large);
 }
 
-#players-section h3 {
+#players-section h2 {
     margin-bottom: var(--spacing-medium);
 }
 
@@ -464,7 +463,7 @@ footer nav a:hover, footer nav a:focus-visible {
     border-radius: var(--border-radius);
 }
 
-#round-contributions h3 {
+#round-contributions h2 {
     margin-bottom: var(--spacing-medium);
 }
 
@@ -481,17 +480,6 @@ footer nav a:hover, footer nav a:focus-visible {
     border-radius: var(--border-radius);
 }
 
-/* round pot for each game */
-/*#round-pot {
-    margin-top: var(--spacing-large);
-    padding: var(--spacing-medium);
-    background-color: var(--gold);
-    color: #2B2B2B;
-    border-radius: var(--border-radius);
-    text-align: center;
-    font-weight: 700;
-}*/
-
 /* player summary */
 #player-summary {
     margin-top: var(--spacing-large);
@@ -501,7 +489,7 @@ footer nav a:hover, footer nav a:focus-visible {
     text-align: center;
 }
 
-#player-summary h3 {
+#player-summary h2 {
     margin-bottom: var(--spacing-medium);
 }
 
@@ -655,10 +643,10 @@ footer nav a:hover, footer nav a:focus-visible {
     border-radius: var(--border-radius);
 }
 
-#winner-selecttion select {
+#winner-selection select {
     width: 100%;
     padding: var(--spacing-small);
-    margin: var(--spacing-medium);
+    margin: var(--spacing-medium) 0;
     border: 1px solid var(--brown);
     border-radius: var(--border-radius);
 }
@@ -735,12 +723,12 @@ footer nav a:hover, footer nav a:focus-visible {
     padding: var(--spacing-large) 0;
 }
 
-#setting-page h2 {
+#settings-page h2 {
     text-align: center;
     margin-bottom: var(--spacing-large);
 }
 
-.settings-layput {
+.settings-layout {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--spacing-large);
@@ -789,7 +777,7 @@ footer nav a:hover, footer nav a:focus-visible {
     scroll-margin-top: 1rem;
 }
 
-#settings-from h3 {
+#settings-form h3 {
     margin-bottom: var(--spacing-medium);
 }
 
@@ -808,7 +796,7 @@ footer nav a:hover, footer nav a:focus-visible {
 }
 
 /* radio buttons */
-#settings-form input [type="radio"] {
+#settings-form input[type="radio"] {
     accent-color: var(--green);
     margin-right: var(--spacing-small);
 }
@@ -829,7 +817,7 @@ footer nav a:hover, footer nav a:focus-visible {
     border: 1px solid var(--brown);
     border-radius: var(--border-radius);
     background-color: var(--white);
-    color: brown;
+    color: var(--brown);
 }
 
 /* volumn slider */
@@ -859,6 +847,10 @@ footer nav a:hover, footer nav a:focus-visible {
         padding: var(--spacing-large);
     }
 
+    #hero {
+        padding: var(--spacing-xl);
+    }
+
     header nav ul {
         gap: var(--spacing-large);
     }
@@ -882,7 +874,7 @@ footer nav a:hover, footer nav a:focus-visible {
         align-items: stretch;
     }
 
-    #players-preview, #quick-settings {
+    #players-previews, #quick-settings {
         flex: 1;
         min-width: 0;
     }
@@ -1061,7 +1053,7 @@ footer nav a:hover, footer nav a:focus-visible {
         min-height: 400px;
     }
 
-    #players-preview, #quick-settings {
+    #players-previews, #quick-settings {
         padding: var(--spacing-xl);
     }
 
