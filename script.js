@@ -1,14 +1,6 @@
 /* JavaScript by Mariluz Contreras */
 
-/* resetting when page is refreshed */
-const navigation = performance.getEntriesByType("navigation")[0];
-
-if (navigation && navigation.type === "reload") {
-    localStorage.removeItem("loteriaPlayers");
-    localStorage.removeItem("loteriaContribution");
-}
-
-/*Players Page */
+/* Players Page */
 
 /* local storage for players to be added and saved */
 
@@ -245,10 +237,33 @@ const homeLanguage = document.querySelector("#home-language");
 const homeDeck = document.querySelector("#home-deck");
 const chooseDeckButton = document.querySelector("#choose-deck");
 
+/* constants for saved settings messages */
+const settingsMessage = document.querySelector("#settings-message");
+const quickSettingsMessage = document.querySelector("#quick-settings-message");
+let settingsMessageTimer = null;
+
 /* function that will save settings */
 function saveSettings() {
 
     localStorage.setItem("loteriaSettings", JSON.stringify(settings));
+}
+
+/* function that displays a confirmation message when settings are saved */
+function showSettingsMessage(messageElement) {
+
+    if (!messageElement) {
+        return;
+    }
+
+    clearTimeout(settingsMessageTimer);
+
+    messageElement.textContent = "✓ " + translateText("settingsSaved");
+
+    settingsMessageTimer = setTimeout(function() {
+
+        messageElement.textContent = "";
+
+    }, 3000);
 }
 
 /* function that will display the saved settings */
@@ -312,7 +327,7 @@ if (settingsForm) {
 
         translateWebsite();
 
-        alert(translations[settings.language].settingsSaved);
+        showSettingsMessage(settingsMessage);
     });
 }
 
@@ -335,8 +350,8 @@ if (quickSettingsForm) {
 
         displayHomePlayers();
 
-        alert(translateText("settingsSaved"));
-    })
+        showSettingsMessage(quickSettingsMessage);
+    });
 }
 
 /* event listener that chooses a deck */
@@ -359,8 +374,6 @@ const translations = {
         players: "Players",
         game: "Game",
         settings: "Settings",
-        about: "About",
-        help: "Help",
 
         gameSettings: "Game Settings",
         voiceAudio: "Voice/Audio",
@@ -462,7 +475,13 @@ const translations = {
 
         mainNavigation: "Main navigation",
         footerNavigation: "Footer navigation",
-        settingsNavigation: "Settings navigation"
+        settingsNavigation: "Settings navigation",
+
+        resetSession: "Reset Game Session",
+        resetDescription: "Clear all players, winnings, and round contributions. Your website preferences will remain saved.",
+        resetWarning: "Are you sure? This action cannot be undone.",
+        confirmReset: "Confirm Reset",
+        sessionReset: "Game session reset!"
     },
 
     es: {
@@ -471,8 +490,6 @@ const translations = {
         players: "Jugadores",
         game: "Juego",
         settings: "Configuración",
-        about: "Acerca de",
-        help: "Ayuda",
 
         gameSettings: "Configuración del Juego",
         voiceAudio: "Voz/Audio",
@@ -522,9 +539,6 @@ const translations = {
         startGame: "Iniciar Juego",
         backToHome: "Volver al Inicio",
 
-        backToHome: "Volver al Inicio",
-
-
         gameCaller: "Cantador de Lotería",
         currentCard: "Carta Actual",
         readyToPlay: "Listo para Jugar",
@@ -535,12 +549,10 @@ const translations = {
         automaticCalling: "Canto Automático",
         previousCard: "Carta Anterior",
 
-
         gameProgress: "Progreso del Juego",
         deckProgress: "Progreso de la Baraja",
         cards: "Cartas",
         timeElapsed: "Tiempo Transcurrido",
-
 
         roundWinner: "Ganador de la Ronda",
         declareWinner: "Declarar Ganador",
@@ -548,7 +560,6 @@ const translations = {
         choosePlayer: "Elegir Jugador",
         confirmWinner: "Confirmar Ganador",
         cancel: "Cancelar",
-
 
         amountWon: "Cantidad Ganada",
         playerWinnings: "Ganancias de los Jugadores",
@@ -559,7 +570,6 @@ const translations = {
         playAgain: "¿Jugar de Nuevo?",
         newGame: "Nuevo Juego",
         wins: "¡Ganó!",
-
 
         allCardsCalled: "Se han cantado todas las cartas.",
         addPlayersFirst: "Agrega jugadores antes de declarar un ganador.",
@@ -582,7 +592,13 @@ const translations = {
 
         mainNavigation: "Navegación principal",
         footerNavigation: "Navegación del pie de página",
-        settingsNavigation: "Navegación de configuración"
+        settingsNavigation: "Navegación de configuración",
+
+        resetSession: "Reiniciar Sesión de Juego",
+        resetDescription: "Elimina todos los jugadores, ganancias y aportaciones. Las preferencias del sitio web se conservarán.",
+        resetWarning: "¿Estás seguro? Esta acción no se puede deshacer.",
+        confirmReset: "Confirmar Reinicio",
+        sessionReset: "¡Sesión de juego reiniciada!"
     }
 };
 
@@ -640,7 +656,7 @@ function translateWebsite() {
     });
 }
 
-/* function that translates dynamix text */
+/* function that translates dynamic text */
 function translateText(key) {
 
     const selectedTranslations = translations[settings.language] || translations.en;
@@ -693,7 +709,7 @@ const gameSpeedOptions = document.querySelectorAll(
     'input[name="game-speed"]'
 );
 
-/* all loteria cards */
+/* traditional Loteria card deck */
 const cardNames = [
     "el_gallo",
     "el_diablito",
@@ -762,11 +778,31 @@ function getCardImage(cardNumber) {
 
 function getCardName(cardNumber) {
 
-    const name = cardNames[cardNumber -1];
+    const accentedNames = {
+        4: "El Catrín",
+        10: "El Árbol",
+        11: "El Melón",
+        17: "El Bandolón",
+        20: "El Pájaro",
+        27: "El Corazón",
+        28: "La Sandía",
+        30: "El Camarón",
+        32: "El Músico",
+        40: "El Alacrán"
+    };
+
+    if (accentedNames[cardNumber]) {
+
+        return accentedNames[cardNumber];
+    }
+
+    const name = cardNames[cardNumber - 1];
 
     return name.split("_").map(function(word) {
 
-        return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+        return word.charAt(0).toUpperCase() +
+            word.slice(1).toLowerCase();
+
     }).join(" ");
 }
 
@@ -809,15 +845,17 @@ let gameStartTime = null;
 let audioEnabled = settings.cardVoice === "on";
 const callingLanguage = "es-MX";
 
-/* variable to winner selections */
+/* variables for winner selections */
 let roundFinished = false;
 let selectingWinner= false;
 
 /* function to create the deck */
 function createDeck() {
+
     deck = [];
-    
-    for (let i = 1; i <= 54; i++) {
+
+    for (let i = 1; i <= cardNames.length; i++) {
+
         deck.push(i);
     }
 }
@@ -989,9 +1027,9 @@ function startAutoCall () {
 /* function that stops the automatic calling of the cards */
 function stopAutoCall() {
 
-    clearInterval(autoCallTimer)
+    clearInterval(autoCallTimer);
 
-        autoCallTimer = null;
+    autoCallTimer = null;
 }
 
 /* function that displays elapsed game time with timer */
@@ -1007,8 +1045,7 @@ function updateGameTimer () {
     gameTimerDisplay.textContent = String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
 }
 
-/* function to tart the timer */
-
+/* function to start the timer */
 function startGameTimer() {
 
     if (gameTimer !== null) {
@@ -1027,7 +1064,7 @@ function startGameTimer() {
     }, 1000);
 }
 
-/* fucntion to stop timer */
+/* function to stop timer */
 function stopGameTimer() {
     
     if (gameTimer !== null) {
@@ -1369,9 +1406,9 @@ if (newGameButton) {
             startAutoCall();
         }
 
-        document.querySelector("#game-results").hidden = true;
+        gameResults.hidden = true;
 
-        document.querySelector("#active-game").hidden = false;
+        activeGame.hidden = false;
     });
 }
 
@@ -1427,6 +1464,65 @@ function applyGameSettings() {
     gameSpeedOptions.forEach(function(option) {
 
         option.checked = option.value === settings.callSpeed;
+    });
+}
+
+/* constants for reset the game session */
+const resetSessionButton = document.querySelector("#reset-session-button");
+const resetConfirmation = document.querySelector("#reset-confirmation");
+const confirmResetButton = document.querySelector("#confirm-reset");
+const cancelResetButton = document.querySelector("#cancel-reset");
+const resetMessage = document.querySelector("#reset-message");
+
+/* function to clear the current game session */
+function resetSession() {
+
+    players = [];
+
+    contributionAmount = 0;
+
+    localStorage.removeItem("loteriaPlayers");
+
+    localStorage.removeItem("loteriaContribution");
+
+    resetGame();
+
+    if (resetConfirmation) {
+        resetConfirmation.hidden = true;
+    }
+
+    if (resetMessage) {
+        resetMessage.textContent =
+            "✓ " + translateText("sessionReset");
+    }
+}
+
+/* reset confirmation displays */
+if (resetSessionButton && resetConfirmation) {
+
+    resetSessionButton.addEventListener("click", function() {
+
+        if (resetMessage) {
+            resetMessage.textContent = "";
+        }
+
+        resetConfirmation.hidden = false;
+    });
+}
+
+if (confirmResetButton) {
+
+    confirmResetButton.addEventListener("click", function() {
+
+        resetSession();
+    });
+}
+
+if (cancelResetButton) {
+
+    cancelResetButton.addEventListener("click", function() {
+
+        resetConfirmation.hidden = true;
     });
 }
 

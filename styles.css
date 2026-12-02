@@ -128,6 +128,19 @@ a:focus-visible, button:focus-visible, input:focus-visible,select:focus-visible 
     box-shadow: 0 0 0 2px var(--green);
 }
 
+/* settings saved confirmation messages */
+.save-message {
+    color: var(--green);
+    font-size: var(--font-body);
+    font-weight: 700;
+    text-align: center;
+    margin-top: var(--spacing-small);
+}
+
+.save-message:empty {
+    margin: 0;
+}
+
 /* Main */
 
 main {
@@ -181,7 +194,7 @@ header nav a[aria-current="page"] {
 
 /* Buttons */
 
-button, .hero-buttons a, #player-actions a, #results-actions a {
+button, .hero-buttons a, #player-actions a, #results-actions a, #player-previews a {
     display: inline-block;
     background-color: var(--red);
     color: var(--white);
@@ -195,7 +208,7 @@ button, .hero-buttons a, #player-actions a, #results-actions a {
     transition: background-color 0.3s ease, transform 0.3s ease;
 }
 
-button:hover, .hero-buttons a:hover, #player-actions a:hover, #results-actions a:hover {
+button:hover, .hero-buttons a:hover, #player-actions a:hover, #results-actions a:hover, #player-previews a:hover {
     background-color: var(--green);
     color: var(--white);
     transform: translateY(2px);
@@ -840,6 +853,60 @@ footer nav a:hover, footer nav a:focus-visible {
     background-color: var(--green);
 }
 
+/* reset game session */
+/* Reset Game Session */
+
+#reset-session {
+    padding: var(--spacing-large);
+    border: 2px solid var(--brown);
+    border-radius: var(--border-radius);
+    background-color: var(--white);
+    min-width: 0;
+}
+
+#reset-session h3 {
+    margin-bottom: var(--spacing-medium);
+}
+
+#reset-session p {
+    margin: var(--spacing-medium) 0;
+}
+
+#reset-session-button {
+    width: 100%;
+}
+
+#reset-confirmation {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-medium);
+    margin-top: var(--spacing-medium);
+    padding: var(--spacing-medium);
+    border: 1px solid var(--red);
+    border-radius: var(--border-radius);
+}
+
+#reset-confirmation p {
+    margin: 0;
+}
+
+#reset-confirmation button {
+    width: 100%;
+    margin: 0;
+}
+
+#cancel-reset {
+    background-color: var(--green);
+}
+
+#cancel-reset:hover {
+    background-color: var(--red);
+}
+
+#reset-session .save-message:empty {
+    margin: 0;
+}
+
 /* Medium Screens (Min-width: 600px) */
 
 @media screen and (min-width: 600px) {
@@ -935,6 +1002,24 @@ footer nav a:hover, footer nav a:focus-visible {
     #save-settings {
         width: auto;
         align-self: flex-start;
+    }
+
+    #reset-session-button {
+        width: auto;
+    }
+
+    #reset-confirmation {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    #reset-confirmation p {
+        flex-basis: 100%;
+    }
+
+    #reset-confirmation button {
+        width: auto;
     }
 }
 
@@ -1041,8 +1126,12 @@ footer nav a:hover, footer nav a:focus-visible {
         width: 100%;
     }
 
-    #game-settings, #voice-settings, #language-settings, #deck-settings {
+    #game-settings, #voice-settings, #language-settings, #deck-settings, #reset-session {
         padding: var(--spacing-xl);
+    }
+
+    #reset-session {
+        grid-column: 2;
     }
 }
 
