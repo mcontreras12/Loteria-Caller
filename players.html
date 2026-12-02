@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-translate="playersTitle">Loteria - Players</title>
+    <title data-translate="playersTitle">Lotería - Players</title>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
 </head>
@@ -11,7 +11,7 @@
 
     <!-- header -->
      <header>
-        <h1 data-translate="siteTitle">Loteria Caller</h1>
+        <h1 data-translate="siteTitle">Lotería Caller</h1>
 
         <!-- header naviagion for every page-->
         <nav aria-label="Main Navigation" data-translate-aria="mainNavigation">
@@ -32,7 +32,7 @@
             <p data-translate="playersDescription">Add players and track winnings</p>
          </section>
 
-         <!-- player section to add players and such-->
+         <!-- add player section-->
           <section id="add-player">
             <h2 data-translate="addPlayer">Add Player</h2>
 
@@ -47,10 +47,10 @@
 
           <!-- display list of current players-->
            <section id="players-section">
-            <h2 data-translate="playerList">Current Players</h2>
+            <h2 id="players-list-heading" data-translate="playerList">Current Players</h2>
             
             <!-- display player stats for that game session-->
-             <table id="players-table">
+             <table id="players-table" aria-labelledby="players-list-heading">
                 <thead>
                     <tr>
                         <th scope="col" data-translate="player">Player</th>
@@ -60,7 +60,7 @@
                 </thead>
 
                 <tbody id="players-table-body">
-                    <!-- players will be added here with javascript later on-->
+                    <!-- players will be dynamically displayed using JavaScript-->
                 </tbody>
              </table>
            </section>
@@ -70,11 +70,11 @@
                 <h2 data-translate="roundContributions">Round Contributions</h2>
                 <p data-translate="contributionDescription">Set the amount that each player contributes for each round.</p>
 
-                <!-- form for the players contribution-->
+                <!-- round contribution form-->
                  <form id="contribution-form">
                     <label for="contribution-amount" data-translate="contributionAmount">Contribution Amount ($)</label>
 
-                    <input type="number" id="contribution-amount" name="contribution-amount" min="0" step="0.25" placeholder="0.00" required>
+                    <input type="number" id="contribution-amount" name="contribution-amount" min="0.25" step="0.25" placeholder="0.00" required>
 
                     <button type="submit" data-translate="setContribution">Set Contribution</button>
                  </form>
@@ -82,7 +82,7 @@
                  <!-- display how much is in the pot per round-->
                 <p>
                     <span data-translate="totalRoundPot">Total Round Pot</span>:
-                    <span id="round-pot">0.00</span>
+                    <span id="round-pot" aria-live="polite">0.00</span>
                 </p>
             </section>
 
@@ -92,11 +92,11 @@
 
                 <p>
                     <span data-translate="totalPlayers">Total Players</span>:
-                    <span id="total-players">0</span>
+                    <span id="total-players" aria-live="polite">0</span>
                 </p>
                 <p>
                     <span data-translate="totalWinnings">Total Winnings</span>:
-                    <span id="total-winnings">0.00</span>
+                    <span id="total-winnings" aria-live="polite">0.00</span>
                 </p>
              </section>
 

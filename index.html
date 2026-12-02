@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-translate="homeTitle">Loteria</title>
+    <title data-translate="homeTitle">Loteria - Home</title>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
 </head>
 <body>
 
     <header>
-        <h1 data-translate="siteTitle">Loteria Caller</h1>
+        <h1 data-translate="siteTitle">Lotería Caller</h1>
 
         <!-- navigation menu with all the pages-->
         <nav aria-label="Main navigation" data-translate-aria="mainNavigation">
@@ -27,12 +27,12 @@
      <main>
 
         <!-- hero section on top of page-->
-         <section id="hero">
+         <div id="hero">
             <div class="hero-content">
                 <div class="hero-buttons">
                     <a href="game.html" id="start-game" data-translate="startGame">Start Game</a>
                     <a href="players.html" data-translate="managePlayers">Manage Players</a>
-                    <button type="button" id="choose-deck" data-translate="chooseDeck"> Choose Deck</button>
+                    <button type="button" id="choose-deck" data-translate="chooseDeck">Choose Deck</button>
                 </div>
 
                 <div class="hero-images">
@@ -42,7 +42,7 @@
                 </div>
 
             </div>
-         </section>
+        </div>
 
          <!-- game setup-->
           <section id="game-setup">
@@ -61,15 +61,14 @@
                     <a href="players.html" data-translate="addPlayer">Add Player</a>
                  </section>
 
-                 <!-- quick settings shown in home page bfore game starts -->
+                 <!-- quick settings shown in home page before game starts -->
                   <section id="quick-settings">
                     <h3 data-translate="settings">Settings</h3>
 
                     <form id="quick-settings-form">
-                        <!-- input the options for the quick settings for quiclk start-->
+                        <!-- input the options for the quick settings for quick start-->
 
                         <!--card speed-->
-                        <!-- to later be changed to make it customizable-->
                         <fieldset>
                             <legend data-translate="cardSpeed">Card Speed</legend>
 
@@ -78,7 +77,7 @@
                                 <span data-translate="slow">Slow</span>
                             </label>
                             <label>
-                                <input type="radio" name="speed" value="medium">
+                                <input type="radio" name="speed" value="medium" checked>
                                 <span data-translate="medium">Medium</span>
                             </label>
                             <label>
@@ -91,7 +90,7 @@
                         <label for="home-language" data-translate="websiteLanguage">Language</label>
                         <select name="language" id="home-language">
                             <option value="en">English</option>
-                            <option value="es">Spanish</option>
+                            <option value="es">Español</option>
                         </select>
 
                         <!-- user to select style of deck they want-->

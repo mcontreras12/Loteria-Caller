@@ -2,7 +2,7 @@
 
 /* Players Page */
 
-/* local storage for players to be added and saved */
+/* load saved players from local storage */
 
 let players = JSON.parse (
     localStorage.getItem("loteriaPlayers")
@@ -204,8 +204,6 @@ if (contributionInput) {
     contributionInput.value = contributionAmount || "";
 }
 
-updateRoundPot();
-
 /* Website Settings */
 
 /* default settings */
@@ -217,7 +215,7 @@ const defaultSettings = {
     voiceVolume: 75,
     language: "en",
     deckStyle: "classic",
-    cardNumbers: "on"
+    cardNumbers: "off"
 };
 
 /* load the saved settings */
@@ -847,7 +845,7 @@ const callingLanguage = "es-MX";
 
 /* variables for winner selections */
 let roundFinished = false;
-let selectingWinner= false;
+let selectingWinner = false;
 
 /* function to create the deck */
 function createDeck() {
@@ -889,6 +887,7 @@ function displayCurrentCard() {
     currentCardImage.src = getCardImage(currentCard);
 
     currentCardImage.alt = name;
+    currentCardImage.lang = "es";
 
     currentCardImage.hidden = false;
 
@@ -917,6 +916,8 @@ function displayPreviousCard() {
     previousCardImage.src = getCardImage(previousCard);
 
     previousCardImage.alt = name;
+
+    previousCardImage.lang = "es";
 
     previousCardImage.hidden = false;
 
@@ -1140,23 +1141,26 @@ function resetGame() {
        
         currentCardImage.hidden = true;
 
-        currentCardImage.removeAttribute("src");
+        currentCardImage.src = getCardImage(1);
 
         currentCardImage.alt = translateText("noCardCalled");
+
+        currentCardImage.removeAttribute("lang");
     }
 
     if (previousCardImage) {
 
         previousCardImage.hidden = true;
 
-        previousCardImage.removeAttribute("src");
+        previousCardImage.src = getCardImage(1);
 
         previousCardImage.alt = translateText("noPreviousCard");
+
+        previousCardImage.removeAttribute("lang");
     }
 
     if (currentCardName) {
-
-        currentCardName.textContent = translateText("readyToPlay");
+        currentCardName.dataset.translate = "readyToPlay";
 
         currentCardName.removeAttribute("lang");
 
@@ -1164,8 +1168,7 @@ function resetGame() {
     }
 
     if (previousCardName) {
-
-        previousCardName.textContent = translateText("none");
+        previousCardName.dataset.translate = "none";
 
         previousCardName.removeAttribute("lang");
 
@@ -1173,8 +1176,7 @@ function resetGame() {
     }
 
     if (calledCardName) {
-
-        calledCardName.textContent = translateText("none");
+        calledCardName.dataset.translate = "none";
 
         calledCardName.removeAttribute("lang");
 
@@ -1479,6 +1481,10 @@ function resetSession() {
 
     players = [];
 
+    const resetMessage = document.querySelector("#reset-message");
+
+    let resetMessageTimer = null;
+
     contributionAmount = 0;
 
     localStorage.removeItem("loteriaPlayers");
@@ -1492,8 +1498,14 @@ function resetSession() {
     }
 
     if (resetMessage) {
+        clearTimeout(resetMessageTimer);
+
         resetMessage.textContent =
             "✓ " + translateText("sessionReset");
+
+        resetMessageTimer = setTimeout(function() {
+            resetMessage.textContent = "";
+        }, 3000);
     }
 }
 
@@ -1503,6 +1515,7 @@ if (resetSessionButton && resetConfirmation) {
     resetSessionButton.addEventListener("click", function() {
 
         if (resetMessage) {
+            clearTimeout(resetMessageTimer);
             resetMessage.textContent = "";
         }
 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-translate="gameTitle">Loteria - Game</title>
+    <title data-translate="gameTitle">Lotería - Game</title>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
 </head>
@@ -11,7 +11,7 @@
 
     <!-- header that is displayed on every page-->
      <header>
-        <h1 data-translate="siteTitle">Loteria Caller</h1>
+        <h1 data-translate="siteTitle">Lotería Caller</h1>
         
         <nav aria-label="Main navigation" data-translate-aria="mainNavigation">
             <ul>
@@ -33,9 +33,9 @@
                  <section id="card-display">
                     <h3 data-translate="currentCard">Current Card</h3>
 
-                    <!-- images to be added later for the cards to be displayed-->
+                    <!-- JavaScript will be displaying the images here-->
                     <figure>
-                        <img id="current-card-image" alt="No card called yet" hidden>
+                        <img id="current-card-image" src="images/cards/01_el_gallo.jpg" alt="No card called yet" hidden>
                         <figcaption id="current-card-name" data-translate="readyToPlay" aria-live="polite" aria-atomic="true">Ready to Play</figcaption>
                     </figure>
                  </section>
@@ -50,7 +50,7 @@
                         <span id="called-card-name" data-translate="none">None</span>
                     </p>
 
-                     <!-- hopefully audio that will call the card-->
+                     <!-- audio that calls the card-->
                       <button type="button" id="play-audio" data-translate="playCardAudio">Play Card Audio</button>
 
                     <!-- next card button-->
@@ -93,7 +93,7 @@
                     <h3 data-translate="previousCard">Previous Card</h3>
 
                     <figure>
-                        <img id="previous-card-image" alt="No previous card" hidden>
+                        <img id="previous-card-image" src="images/cards/01_el_gallo.jpg" alt="No previous card" hidden>
                         <figcaption id="previous-card-name" data-translate="none">None</figcaption>
                     </figure>
                 </section>
@@ -127,19 +127,19 @@
 
                 <button type="button" id="declare-winner" data-translate="declareWinner">Declare Winner</button>
 
-                <!-- selecting the winne from the players-->
+                <!-- selecting the winner from the players-->
 
                 <div id="winner-selection" hidden>
                     <label for="winner-player" data-translate="selectWinner">Select Winner</label>
 
                     <select id="winner-player">
                         <option value="" data-translate="choosePlayer">Choose Player</option>
-                        <!-- javascript will add player from list-->
+                        <!-- JavaScript adds player from list-->
                     </select>
 
                     <!-- button to confrim winner-->
                     <button type="button" id="confirm-winner" data-translate="confirmWinner">Confirm Winner</button>
-                    <!-- button to remove winner (may remove)-->
+                    <!-- button to remove winner-->
                     <button type="button" id="cancel-winner" data-translate="cancel">Cancel</button>
 
                 </div>
@@ -148,7 +148,7 @@
          </section>
 
          <!-- results are shown-->
-        <section id="game-results" hidden>
+        <div id="game-results" hidden>
 
             <!-- winner is announced once winner is declared-->
             <section id="winner-announcement">
@@ -164,10 +164,10 @@
             <div class="results-content">
                 
                 <section id="results-players">
-                    <h3 data-translate="playerWinnings">Player Winnings</h3>
+                    <h3 id="results-table-heading" data-translate="playerWinnings">Player Winnings</h3>
 
                     <!-- table that shows the results-->
-                    <table id="results-table">
+                    <table id="results-table" aria-labelledby="results-table-heading">
                         <thead>
                             <tr>
                                 <th scope="col" data-translate="player">Player</th>
@@ -176,12 +176,12 @@
                         </thead>
 
                         <tbody id="results-table-body">
-                            <!-- javascript will add results -->
+                            <!-- JavaScript adds results -->
                         </tbody>
                     </table>
                 </section>
 
-                <!-- game/round stats to be displayed (may be removed)-->
+                <!-- game/round stats to be displayed-->
                 <section id="game-stats">
                     <h3 data-translate="gameStats">Game Stats</h3>
 
@@ -208,7 +208,7 @@
 
                 <a href="index.html" data-translate="home">Home</a>
             </section>
-        </section>
+        </div>
 
      </main>
 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-translate="settingsTitle">Loteria - Settings</title>
+    <title data-translate="settingsTitle">Lotería - Settings</title>
     <link rel="stylesheet" href="styles.css">
     <script src="script.js" defer></script>
 </head>
@@ -11,7 +11,7 @@
     
     <!-- header that is displayed for every page-->
     <header>
-        <h1 data-translate="siteTitle">Loteria Caller</h1>
+        <h1 data-translate="siteTitle">Lotería Caller</h1>
         
         <nav aria-label="Main navigation" data-translate-aria="mainNavigation">
             <ul>
@@ -39,6 +39,7 @@
                         <li><a href="#voice-settings" data-translate="voiceAudio">Voice/Audio</a></li>
                         <li><a href="#language-settings" data-translate="websiteLanguage">Website Language</a></li>
                         <li><a href="#deck-settings" data-translate="deckOptions">Deck Options</a></li>
+                        <li><a href="#reset-session" data-translate="resetSession">Reset Game Session</a></li>
                     </ul>
                 </nav>
 
@@ -108,7 +109,7 @@
 
                         <label for="settings-language" data-translate="displayLanguage">Display Language</label>
 
-                        <select name="language" id="settings-language"> <option value="en">English</option> <option value="es">Español</option></select>
+                        <select name="language" id="settings-language"> <option value="en" lang="en">English</option> <option value="es" lang="es">Español</option></select>
 
                     </section>
 
@@ -117,14 +118,14 @@
 
                         <h3 data-translate="deckOptions">Deck Options</h3>
 
-                        <label for="deck-style" name="deck-style" data-translate="deckStyle">Deck Style</label>
+                        <label for="deck-style" data-translate="deckStyle">Deck Style</label>
 
                         <select name="deck-style" id="deck-style">
                             <option value="classic" data-translate="classic">Classic</option>
                         </select>
 
                         <fieldset>
-                            <legend>Display Card Numbers</legend>
+                            <legend data-translate="cardNumbers">Show Numbers Next to Card Names</legend>
 
                             <label><input type="radio" name="card-numbers" value="on"><span data-translate="on">On</span></label>
 
@@ -133,7 +134,7 @@
                         </fieldset>
                     </section>
 
-                    <!-- section in settings to save the selected settings-->
+                    <!-- section to save the selected settings-->
                     <div class="settings-actions">
                         <button type="submit" id="save-settings" data-translate="saveSettings">Save Settings</button>
                     </div>
@@ -141,6 +142,7 @@
                     <p id="settings-message" class="save-message" role="status"></p>
                 </form>
 
+                <!-- reset game session-->
                 <section id="reset-session">
                     <h3 data-translate="resetSession">Reset Game Session</h3>
 
