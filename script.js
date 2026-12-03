@@ -1470,11 +1470,14 @@ function applyGameSettings() {
 }
 
 /* constants for reset the game session */
+/* Game session reset controls */
 const resetSessionButton = document.querySelector("#reset-session-button");
 const resetConfirmation = document.querySelector("#reset-confirmation");
 const confirmResetButton = document.querySelector("#confirm-reset");
 const cancelResetButton = document.querySelector("#cancel-reset");
 const resetMessage = document.querySelector("#reset-message");
+
+let resetMessageTimer = null;
 
 /* function to clear the current game session */
 function resetSession() {
